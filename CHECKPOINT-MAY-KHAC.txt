@@ -1,0 +1,66 @@
+H MEDIA — BÀN GIAO SANG MÁY KHÁC
+Ngày: 07/12/2026
+
+1. DÙNG APP ĐANG CHẠY
+Mở https://h-media-studio-huy.autumnalbasin128.chatgpt.site/
+Dùng tài khoản ChatGPT chủ sở hữu hiện tại. App đang riêng tư.
+Đây là cùng một app máy chủ; không cần cài lại hoặc bật máy phát triển cũ.
+Dữ liệu máy chủ theo tài khoản; dữ liệu demo trong trình duyệt không tự đồng bộ.
+
+2. TIẾP TỤC PHÁT TRIỂN
+Giải nén H-Media-0.5.1-Windows.zip trên máy mới. Cài Node.js 24 từ nguồn chính thức.
+Mở thư mục có package.json trong Codex để đọc và sửa mã nguồn.
+Bản chốt: 0.5.1, commit 7bbbf9cb381c765ca1794fd4ed8834455fb04d18.
+Kiểm tra: node --test tests/*.test.mjs
+Chạy bản cục bộ: node server.mjs
+Mở http://127.0.0.1:4173
+Bản cục bộ có cơ sở dữ liệu riêng, không tự chứa token/kết nối của bản đang chạy.
+Không đưa token, cookie hoặc khóa mã hóa vào gói chuyển máy.
+Không thay TOKEN_ENCRYPTION_KEY của bản đang chạy.
+
+3. HẠ TẦNG HIỆN TẠI
+Sites project_id: appgprj_6b136b67aa5c8191acbe03304d9e9e89
+Giữ nguyên chế độ riêng tư chỉ chủ sở hữu.
+Mã máy chủ Worker, D1, R2; frontend tiếng Việt.
+63 kiểm thử đã qua ở lần phát hành trước; phản hồi nền tảng trong kiểm thử là mô phỏng.
+Lịch xử lý đám mây bật mỗi giờ. Chưa xác nhận bài đăng thật nào thành công.
+Không xây lại app từ đầu. Dùng workflow Sites chính thức khi sửa và phát hành.
+
+4. JAVIS Ở MÁY CHỦ
+Địa chỉ: https://javis.viconex.cloud/
+Javis v0.652.0 đã được nhìn thấy ở trang đăng nhập trong trình duyệt trợ lý.
+Ảnh và cuộc trò chuyện ở máy khác cho biết chủ sở hữu đã đăng nhập Javis,
+nhưng phiên đó không tự truyền sang trình duyệt trợ lý hoặc máy mới.
+Sau khi kết nối máy chủ hoàn tất, không cần giữ hai trình duyệt cùng mở.
+
+Cổng MCP H Media hiện có:
+https://h-media-studio-huy.autumnalbasin128.chatgpt.site/mcp
+Hai công cụ: publication_queue_status, run_publication_cycle.
+Đã gọi công cụ đọc qua plugin H Media trong Codex: thành công, hàng đợi rỗng.
+Javis bên ngoài CHƯA kết nối thành công. Cổng trả 401 đúng quy định khi chưa đăng nhập.
+OAuth resource metadata trỏ tới auth.openai.com; OIDC metadata không công bố DCR.
+Không coi tệp cấu hình MCP là bằng chứng Javis đã đăng nhập/gọi công cụ được.
+Cấu hình và kết quả kiểm tra ở thư mục H-Media-Javis-MCP đi kèm.
+
+Bước tiếp theo: vào phiên Javis đã đăng nhập, kiểm tra Tự thêm MCP/HTTP và xác thực.
+Nếu không hỗ trợ xác thực Sites, cần phương thức được nhà cung cấp hỗ trợ hoặc
+cổng độc lập có quyền giới hạn. Không dùng cookie hoặc công khai H Media để vượt qua.
+API token đầu vào của Javis dùng cho hệ thống khác gọi Javis; không tự cấp cho
+Javis quyền gọi ngược lại H Media. Phải kiểm thử từng chiều riêng.
+
+5. ĐĂNG LÊN NỀN TẢNG
+Facebook: lần kiểm tra gần nhất Meta yêu cầu xác minh danh tính tài khoản Linh Phương;
+chưa truy cập được quản trị ứng dụng. Không bỏ qua xác minh.
+TikTok: H Media Test Sandbox đã có target user emhuyreview. Cấu hình Direct Post
+chưa lưu được do Webhooks thiếu Callback URL. Giữ Share Kit/Webhooks/Local Service API
+theo yêu cầu người dùng; không xóa chúng để né kiểm tra.
+Luồng TikTok hiện dùng PULL_FROM_URL, cần kho media HTTPS và URL prefix được xác minh.
+Chưa có MEDIA_PUBLIC_ORIGIN/TIKTOK_VERIFIED_MEDIA_PREFIX.
+TikTok chưa audit bị hạn chế quyền riêng tư; không hứa duyệt đăng công khai.
+Chưa có video/chú thích/quyền riêng tư cụ thể được chọn cho lần đăng thử.
+YouTube và Zalo đang tạm dừng; Google Drive chưa cấu hình hoàn tất.
+
+MỤC TIÊU
+H Media dành cho nhân viên: tải ảnh/video, chọn kênh, xác nhận và lên lịch/đăng.
+Giữ thương hiệu H Media, mã riêng, không Muse/affiliate.
+Phân biệt chức năng demo, kiểm thử mô phỏng, quyền nền tảng và kết quả đăng thật.
